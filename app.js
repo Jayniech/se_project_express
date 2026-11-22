@@ -29,6 +29,11 @@ mongoose.connect("mongodb://127.0.0.1:27017/wtwr_db");
 app.use(express.json());
 app.use(cors());
 app.use(requestLogger);
+app.get('/crash-test', () => {
+  setTimeout(() => {
+    throw new Error('Server will crash now');
+  }, 0);
+});
 app.post("/signup", validateUserInfoBody, createUser);
 app.post("/signin", validateUserLogIn, login);
 app.use("/users", auth, usersRouter);
