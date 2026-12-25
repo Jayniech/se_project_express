@@ -28,16 +28,15 @@ const deleteClothingItem = (req, res, next) => {
     .then((item) => {
       if (owner.toString() !== item.owner.toString()) {
         return next(new ForbiddenError("Clothing item cannot be deleted"));
-      } else {
-        ClothingItem.findByIdAndDelete(req.params.id)
-          .orFail()
-          .then((deleted) => {
-            res.send({ data: deleted });
-          })
-          .catch((err) => {
-            next(err);
-          });
       }
+      return ClothingItem.findByIdAndDelete(req.params.id)
+        .orFail()
+        .then((deleted) => {
+          res.send({ data: deleted });
+        })
+        .catch((err) => {
+          next(err);
+        });
     })
     .catch((err) => {
       next(err);

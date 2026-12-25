@@ -4,9 +4,8 @@ const validator = require('validator');
 const validateURL = (value, helpers) => {
       if(validator.isURL(value) === false) {
         return helpers.error('string.uri');
-      } else {
-        return value;
       }
+      return value;
     }
 
 const validateClothingItemBody = celebrate({
@@ -61,12 +60,11 @@ const validateUserLogIn = celebrate({
   })
 });
 
-const validateId = (id) => {
-  return celebrate({
+const validateId = (id) =>
+  celebrate({
     params: Joi.object().keys({
       [id]: Joi.string().hex().required().length(24)
     }),
   });
-};
 
 module.exports = { validateClothingItemBody, validateUpdateProfile, validateUserInfoBody, validateUserLogIn, validateId, };
